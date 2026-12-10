@@ -959,7 +959,7 @@ class FIMDashboard:
                 if warning:
                     messagebox.showwarning("Administrator ruxsati kerak", warning, parent=self.root)
                     return
-            accessible, access_error = check_targets_access(selected_paths)
+            accessible, access_error = check_targets_access(selected_paths, allow_missing=True)
             if not accessible:
                 messagebox.showwarning("Faylga kirish imkoni yo‘q", access_error or "Tanlangan fayllarni o‘qib bo‘lmadi.", parent=self.root)
                 return
@@ -2584,7 +2584,7 @@ class FIMDashboard:
                 if warning:
                     messagebox.showwarning("Administrator ruxsati kerak", warning, parent=self.root)
                     return
-            accessible, access_error = check_targets_access(selected_paths)
+            accessible, access_error = check_targets_access(selected_paths, allow_missing=True)
             if not accessible:
                 messagebox.showwarning("Faylga kirish imkoni yo‘q", access_error or "Tanlangan fayllarni o‘qib bo‘lmadi.", parent=self.root)
                 return
