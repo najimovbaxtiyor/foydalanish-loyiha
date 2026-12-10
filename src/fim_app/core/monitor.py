@@ -316,6 +316,8 @@ class FileMonitor:
         semaphore.release()
 
     def _reconcile_startup_state(self) -> None:
+        # Overflow recovery must not enqueue the same first N files forever.
+        direct_recovery = threading.current_thread() is self._recovery_thread
         if not self.database or not self._trusted(str(self.directory)):
             return
         try:
@@ -354,9 +356,9 @@ class FileMonitor:
                         return
                     expected_entry = expected.get(norm_path)
                     if expected_entry is None:
-                        self._queue("CREATED", path)
+                        (self._process if direct_recovery else self._queue)("CREATED", path)
                     elif expected_entry[1] != digest:
-                        self._queue("MODIFIED", path)
+                        (self._process if direct_recovery else self._queue)("MODIFIED", path)
                 return
 
             from fim_app.core.scanner import scan_directory_detailed
@@ -369,9 +371,10 @@ class FileMonitor:
                 if other_errors:
                     self._record("ERROR", str(self.directory), None,
                                  details=f"Boşlanğiç taqqoslaş töliq bajarilmadi: {len(other_errors)} ta skan xatosi")
-                return
+                # Continue comparing successfully scanned files. Deletions are
+                # unsafe to infer while any scan entry failed.
             current_norm = {self._norm_key(path): (path, digest) for path, digest in current.items()}
-            for norm_path in sorted(expected.keys() - current_norm.keys()):
+            for norm_path in (sorted(expected.keys() - current_norm.keys()) if not errors else []):
                 if self._reconcile_cancel.is_set():
                     return
                 old_path, _old_digest = expected[norm_path]
@@ -381,9 +384,9 @@ class FileMonitor:
                     return
                 expected_entry = expected.get(norm_path)
                 if expected_entry is None:
-                    self._queue("CREATED", path)
+                    (self._process if direct_recovery else self._queue)("CREATED", path)
                 elif expected_entry[1] != digest:
-                    self._queue("MODIFIED", path)
+                    (self._process if direct_recovery else self._queue)("MODIFIED", path)
         except (OSError, PermissionError, ValueError) as exc:
             self._record("ERROR", str(self.directory), None,
                          details=f"Boşlanğiç holatni taqqoslaşda xato: {exc}")
