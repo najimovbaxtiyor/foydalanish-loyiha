@@ -20,7 +20,16 @@ def main() -> None:
         metavar="ARXIV_MANZILI",
         help="DPAPI bilan himoyalangan zaxira arxivini tekşirish",
     )
+    modes.add_argument("--build-smoke-test", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.build_smoke_test:
+        # Validate imports in a frozen executable without opening a GUI or
+        # changing the user\u0027s database, key, monitored files or backup store.
+        import importlib
+        for module in ("fim_app.main", "fim_app.ui.app", "fim_app.background",
+                       "fim_app.security.scheduler", "fim_app.reports.exporter"):
+            importlib.import_module(module)
+        return
     if args.zaxirani_tekshir:
         from fim_app.config.settings import DATABASE_PATH
         from fim_app.storage.database import Database

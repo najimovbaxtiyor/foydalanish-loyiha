@@ -1,0 +1,76 @@
+name: INTEGRIX Windows EXE
+
+on:
+  push:
+    branches:
+      - main
+      - "fix/**"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies and PyInstaller
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]" "pyinstaller>=6,<7"
+
+      - name: Run FIM regression tests
+        shell: pwsh
+        run: python -m pytest -q
+
+      - name: Build Windows EXE
+        shell: pwsh
+        run: ./scripts/build_windows.ps1
+
+      - name: Verify Windows executables
+        shell: pwsh
+        run: |
+          if (!(Test-Path "dist/INTEGRIX/INTEGRIX.exe")) { throw "One-dir executable is missing" }
+          if (!(Test-Path "dist/INTEGRIX-Portable.exe")) { throw "Portable executable is missing" }
+          $exe = Resolve-Path "dist/INTEGRIX/INTEGRIX.exe"
+          $portable = Resolve-Path "dist/INTEGRIX-Portable.exe"
+          Write-Host "Windows build outputs:"
+          Get-Item $exe, $portable | Select-Object Name, Length
+          # A safe import-only mode must exit without entering the GUI.
+          foreach ($path in @($exe.Path, $portable.Path)) {
+            $proc = Start-Process -FilePath $path -ArgumentList "--build-smoke-test" -Wait -PassThru
+            if ($proc.ExitCode -ne 0) { throw "Smoke test failed: $path returned $($proc.ExitCode)" }
+          }
+
+      - name: Zip complete installation folder
+        shell: pwsh
+        run: Compress-Archive -Path "dist/INTEGRIX/*" -DestinationPath "dist/INTEGRIX-Windows.zip" -Force
+
+      - name: Upload INTEGRIX portable EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: INTEGRIX-Portable-Windows
+          path: dist/INTEGRIX-Portable.exe
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Upload INTEGRIX desktop bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: INTEGRIX-Windows-Bundle
+          path: dist/INTEGRIX-Windows.zip
+          retention-days: 30
+          if-no-files-found: error
