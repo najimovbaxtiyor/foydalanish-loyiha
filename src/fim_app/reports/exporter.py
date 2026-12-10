@@ -27,6 +27,26 @@ class ReportExporter:
     def export_csv(self, destination: str | Path) -> None:
         """Hisobotni vaqtinçalik faylga yozib, muvaffaqiyatli bölgaç atomik almaştiradi."""
         target = Path(os.path.abspath(os.path.expanduser(os.fspath(destination))))
+        # Never overwrite the live database, its SQLite sidecars, or HMAC key.
+        db_path = Path(self.database.database_path)
+        protected_paths = (
+            db_path,
+            db_path.with_name(db_path.name + "-wal"),
+            db_path.with_name(db_path.name + "-shm"),
+            db_path.with_name(db_path.name + "-journal"),
+            self.database.signature_path,
+            Path(self.database.integrity.key_path),
+        )
+        target_key = os.path.normcase(str(target))
+        if any(target_key == os.path.normcase(os.path.abspath(os.fspath(item))) for item in protected_paths):
+            raise PermissionError(f"CSV hisobot himoyalangan FIM fayli ustiga yozilmaydi: {target}")
+        backup_path = os.path.normcase(str(db_path.parent / "backups"))
+        try:
+            inside_backups = os.path.commonpath((target_key, backup_path)) == backup_path
+        except ValueError:
+            inside_backups = False  # Different Windows drives.
+        if inside_backups:
+            raise PermissionError(f"CSV hisobot zaxira omboriga yozilmaydi: {target}")
         if target.exists() and target.is_dir():
             raise IsADirectoryError(f"Hisobot manzili katalog: {target}")
         if has_reparse_component(target):
