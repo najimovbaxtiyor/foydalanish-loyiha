@@ -20,7 +20,7 @@ def test_export_cannot_overwrite_sqlite_or_key(tmp_path: Path) -> None:
         with pytest.raises(PermissionError):
             exporter.export_csv(forbidden)
     assert database.database_path.read_bytes() == original
-    assert database.verify_journal_integrity()
+    assert database.verify_event_integrity()
 
 
 def test_export_cannot_write_into_backup_storage(tmp_path: Path) -> None:
