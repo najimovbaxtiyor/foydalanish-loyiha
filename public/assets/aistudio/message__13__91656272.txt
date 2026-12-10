@@ -1,0 +1,123 @@
+INTEGREX — MASTER ISHLARINI TO‘G‘RI BRANCHGA KO‘CHIRISH VA YAKUNIY AUDITNI DAVOM ETTIRISH
+Repository: baxtiyornajimov871-byte/faydalanish-loyiha-ai-studio
+Yagona ishchi branch: fix/final-stabilization
+1. ENG MUHIM MUAMMO
+Oxirgi MASTER PROMPT bajarilishidan keyin yangi commit noto‘g‘ri ravishda main branchga tushgan.
+Hozirgi aniqlangan holat:
+fix/final-stabilization HEAD: 86c54a90274ca430569e46a1ece777d5e03a2b7a
+main HEAD: bc98075ace1a7a9f36d79a847b0ba3fbab2110c4
+maindagi yangi commitda quyidagi fayllar o‘zgargan:
+src/fim_app/background.py
+src/fim_app/reports/exporter.py
+src/fim_app/ui/app.py
+tests/test_background.py
+tests/test_exporter.py
+public/assets/aistudio/message__12__0fa965b2.txt
+Bundan oldingi kerakli commitlar ham mainda mavjud:
+43c4a3c7054be83d7a21bf2ed4fdbc2503e60570
+c6c733ff7874b21df194431735cc0d158c568ea2
+1c2b74a83af67338f662ef6a41bf3f751f01586e
+Bundan tashqari, main tarixida quyidagi boshqa foydali o‘zgarishlar ham bor:
+b803d8eaf8b0ccf9087261832c6da98dfd7dec53
+957acffcf44dacf951dc91e09c7bc44d88f90136
+eed1bd3232a3d2b2e71d83a1d6ea63e138be8a1c
+40bbecf7ce8c808cc3ba12be065788caa1a7067a
+719b6dc85b9960ca528c293144622359a7dae414
+2b6d2fb7886312914670063c3f0156d3b26a84c4
+8c29641349a8b3a2320e431d33d1b1c23fa55670
+Bu commitlarni avtomatik ravishda hammasini ko‘chirib yubormang. Avval commit graph, umumiy ancestor, diff va bog‘liqliklarni tekshiring.
+2. BRANCH XAVFSIZLIGI
+main branchga yozmang.
+mainga commit qilmang.
+mainga push qilmang.
+mainni reset qilmang.
+mainni force-push qilmang.
+main tarixini o‘zgartirmang.
+Faqat fix/final-stabilization branchiga yozing.
+Hech qanday o‘zgarishni yo‘qotmang.
+Agar branch nomi yoki HEAD kutilganidan farq qilsa, avtomatik reset qilmang.
+3. COMMITLARNI XAVFSIZ KO‘CHIRISH
+fix/final-stabilization va main commit graphini tekshiring.
+Umumiy ancestorni aniqlang.
+Ishchi branchda mavjud bo‘lmagan commitlarni aniqlang.
+Har bir commitning o‘zgartirgan fayllarini va diffini o‘qing.
+Kerakli kod o‘zgarishlarini mantiqiy tartibda fix/final-stabilizationga olib o‘ting.
+Bir xil o‘zgarish ikki marta kiritilmasin.
+Konflikt bo‘lsa, ikkala tomondagi foydali kod saqlansin.
+Testlar bilan tasdiqlanmagan o‘zgarishni tayyor deb hisoblamang.
+Main tarixidagi barcha kerakli funksional o‘zgarishlar ishchi branchda mavjudligini tekshiring.
+Cherry-pick, xavfsiz merge yoki patch transfer usulidan foydalanish mumkin. Usulni commit graph va konflikt xavfiga qarab tanlang.
+Muhim: main branchni o‘zgartirishga olib keladigan hech qanday amal bajarmang.
+4. MASTER PROMPT MATNINI ASSET SIFATIDA QOLDIRMANG
+Quyidagi fayl oxirgi commit bilan repositoryga qo‘shilgan:
+public/assets/aistudio/message__12__0fa965b2.txt
+Bu foydalanuvchi interfeysi uchun kerakli rasm, ikonka yoki dastur asseti emas. Bu topshiriq matnining nusxasi.
+Uni fix/final-stabilization branchiga ko‘chirmang yoki u yerga ko‘chib qolgan bo‘lsa, faqat shu branchda olib tashlang.
+maindagi ushbu faylga tegmang.
+5. OXIRGI COMMITDAGI KOD O‘ZGARISHLARINI TEKSHIRISH
+background.py
+RotatingFileHandler konfiguratsiyasi.
+Log hajmi va backup soni.
+_read_tail_lines() xavfsizligi.
+Katta log fayllarida xotira sarfi.
+Log fayli ACL va mavjud xavfsizlik tekshiruvlari.
+Bir necha marta logger yaratilganda handlerlar takrorlanmasligi.
+reports/exporter.py
+has_reparse_component() ishlatilishi.
+Symlink va reparse point tekshiruvlari.
+Ota katalog tekshiruvi.
+Directory redirection xavfi.
+Temporary file va yakuniy yozish xavfsizligi.
+Windows bilan moslik.
+Mavjud CSV eksport funksiyasi saqlanishi.
+ui/app.py
+_refresh_events() scroll pozitsiyasini saqlashi.
+_refresh_monitor_feed() scroll pozitsiyasini saqlashi.
+Tanlangan qator saqlanishi.
+Qidiruv va filtr saqlanishi.
+UI yangilanishi vaqtida xatolik bo‘lmasligi.
+Scroll pozitsiyasi jadval bo‘sh holatda noto‘g‘ri qo‘llanmasligi.
+Testlar
+tests/test_background.py
+tests/test_exporter.py
+Yangi testlarni o‘qing, test sifati va real xatti-harakatni tekshiring. Testlar faqat implementatsiya ichki tafsilotlarini emas, foydalanuvchiga muhim bo‘lgan natijani ham tekshirishi kerak.
+6. GITHUB ACTIONS
+bc98075ace1a7a9f36d79a847b0ba3fbab2110c4 commit uchun workflow #51 ishga tushgan.
+Uning yakuniy holatini tekshiring.
+in_progress bo‘lsa, kuting va qayta tekshiring.
+success bo‘lsa, natijani qayd eting.
+failure bo‘lsa, loglarni o‘qing va asl sababini tuzating.
+Testni o‘chirmang, skip qilmang va assertionni olib tashlamang.
+Keyin aynan fix/final-stabilization branchiga ko‘chirilgan yakuniy commit uchun ham GitHub Actions natijasini tekshiring.
+7. KEYINGI MASTER AUDITNI DAVOM ETTIRISH
+Branch masalasi hal bo‘lgach, MASTER PROMPTdagi qolgan vazifalarni davom ettiring:
+9 ta ekran va barcha callbacklar.
+Database va HMAC yaxlitligi.
+Event polling va watermark.
+Background workerlar.
+Monitoring.
+AlertManager.
+UI refresh.
+Windows path va reparse point xavfsizligi.
+Log rotation.
+CSV export.
+UI scroll va selection.
+Windows packaging.
+EXE ishga tushishi.
+Regression testlar.
+Avvalgi kod allaqachon to‘g‘ri ishlayotgan bo‘lsa, qayta yozmang. Faqat tekshiring va test bilan tasdiqlang.
+8. COMMIT VA YAKUNIY TEKSHIRUV
+Barcha o‘zgarishlar faqat fix/final-stabilization branchida commit qilinsin.
+Yakunida quyidagilarni albatta ko‘rsating:
+Boshlang‘ich va yakuniy branch HEAD SHA.
+main HEAD SHA — faqat o‘qish orqali aniqlangan.
+Ko‘chirilgan commitlar.
+Ko‘chirilmagan commitlar va sabablari.
+O‘zgartirilgan fayllar.
+Konfliktlar va yechimlari.
+To‘liq pytest natijasi.
+GitHub Actions natijasi.
+9 ta ekran holati.
+Qolgan muammolar.
+Windows build holati.
+Yakuniy qoida: ishchi branchni to‘g‘rilash — birinchi navbatdagi vazifa. mainga hech qanday yangi o‘zgarish kiritmang. Ishni faqat fix/final-stabilization branchida davom ettiring.

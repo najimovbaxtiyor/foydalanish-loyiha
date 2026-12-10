@@ -1,0 +1,666 @@
+INTEGREX FIM — MASTER STABILIZATION, FULL AUDIT, BUG FIXES, FEATURE COMPLETION VA FINAL WINDOWS RELEASE
+Repository: baxtiyornajimov871-byte/faydalanish-loyiha-ai-studio
+Asosiy ishchi branch: fix/final-stabilization
+Asosiy texnologiya: Python, Tkinter/ttk, SQLite, Windows Desktop
+Maqsad: Integrex FIM dasturini to‘liq audit qilish, mavjud barcha muammolarni aniqlash, xavfsiz tuzatish, mavjud funksiyalarni saqlash, qolgan vazifalarni bajarish, to‘liq testlash va barqaror Windows Desktop release holatiga olib kelish.
+0. ENG MUHIM TOPSHIRIQ — LOYIHANI BUZMASDAN ISHLASH
+Bu oddiy kod yozish vazifasi emas. Siz mavjud katta loyihani davom ettiryapsiz. Sizning vazifangiz yangi loyiha yaratish emas, mavjud Integrex dasturini mukammal holatga olib kelish.
+Quyidagi qoidalar mutlaq majburiy:
+main branchga hech qanday commit, merge, reset, push, force-push yoki boshqa o‘zgartirish kiritmang.
+Faqat fix/final-stabilization branchida ishlang.
+main branchni faqat o‘qish va undagi kerakli commitlarni tekshirish mumkin.
+Ishni boshlashdan oldin repository, branch, HEAD commit, working tree va oxirgi commitlarni tekshiring.
+Ishchi branchdagi mavjud foydali o‘zgarishlarni yo‘qotmang.
+Hech qanday faylni tekshirmasdan o‘chirmang yoki to‘liq almashtirmang.
+Mavjud 9 ta ekran va ularning funksiyalarini saqlang.
+Mavjud menyular, tugmalar, callbacklar, dialoglar, klaviatura kombinatsiyalari va navigatsiya tartibini saqlang.
+Mavjud foydalanuvchi ma’lumotlari, SQLite bazalari, konfiguratsiyalar, loglar, xavfsizlik kalitlari va foydalanuvchi sozlamalarini saqlang.
+Database reset, drop table, delete all, yangi bo‘sh baza bilan almashtirish kabi amallarni bajarmang.
+Keraksiz yangi kutubxonalar qo‘shmang.
+Katta refaktoring qilmang. Faqat zarur, kichik, tekshiriladigan va orqaga mos o‘zgarishlar kiriting.
+Biror funksiya ishlamayotgan bo‘lsa, uni olib tashlamang — sababini aniqlab, tuzating.
+Testni o‘chirib qo‘yish, skip qilish, assertionni olib tashlash yoki test talabini pasaytirish orqali natijani yashirmang.
+Testlar o‘tmasa, xatoni aniq sababigacha tuzating.
+Mavjud dizaynni o‘zboshimchalik bilan o‘zgartirmang.
+Har bir o‘zgarishdan oldin tegishli kodni o‘qing, bog‘liqliklarini aniqlang va keyin o‘zgartiring.
+Faqat haqiqatan tekshirilgan natijalarni hisobotda yozing.
+Eng muhim tamoyil: mavjud funksiyalarni saqlash — yangi funksiyalar qo‘shishdan ham muhim. Biror yaxshilanish mavjud ishlayotgan funksiyani buzsa, bu yaxshilanish qabul qilinmaydi.
+1. 1-BOSQICH — REPOSITORY VA BRANCH HOLATINI ANIQLASH
+Ishni kod yozishdan boshlamang.
+Quyidagilarni tekshiring:
+Repository nomi va manzili.
+Hozirgi branch.
+fix/final-stabilization HEAD commit SHA.
+main HEAD commit SHA.
+Working tree holati.
+Oxirgi 20 ta commit.
+Branchlar o‘rtasidagi farq.
+Oxirgi GitHub Actions workflow natijalari.
+Oxirgi muvaffaqiyatsiz testlar.
+Ishchi branchda mavjud, lekin hali tekshirilmagan commitlar.
+mainda mavjud, lekin ishchi branchga tushmagan kerakli commitlar.
+Oldingi tekshiruvda quyidagi commitlar mainda aniqlangan edi. Ularning hozirgi holatini qayta tekshiring:
+43c4a3c7054be83d7a21bf2ed4fdbc2503e60570
+c6c733ff7874b21df194431735cc0d158c568ea2
+1c2b74a83af67338f662ef6a41bf3f751f01586e
+Ular orasida fon jarayonida yozilgan hodisalarni aniqlash, polling mexanizmi va testdagi dialog mockini tuzatishga tegishli o‘zgarishlar borligi oldin kuzatilgan.
+Ammo ularni ko‘r-ko‘rona cherry-pick qilmang.
+Har bir commit uchun:
+Diffni to‘liq o‘qing.
+O‘zgargan fayllarni aniqlang.
+Ishchi branch bilan konflikt ehtimolini tekshiring.
+Mavjud funksiyalarni buzmasligini baholang.
+Faqat kerakli va xavfsiz o‘zgarishlarni fix/final-stabilization branchiga olib o‘ting.
+main branchga yozmang.
+Agar commitning bir qismi kerak bo‘lmasa, faqat zarur o‘zgarishlarni xavfsiz ko‘chiring.
+Har bir ko‘chirilgan o‘zgarishdan keyin diffni tekshiring.
+Agar branchning boshlang‘ich SHA kutilganidan farq qilsa, avtomatik reset qilmang. Avval mavjud yangi o‘zgarishlarni aniqlang va saqlang.
+Qabul qilish sharti:
+Barcha ish faqat fix/final-stabilization branchida bajarilgan bo‘lishi kerak.
+mainga yangi o‘zgarish kiritilmagan bo‘lishi kerak.
+Ishchi branchdagi avvalgi o‘zgarishlar yo‘qolmagan bo‘lishi kerak.
+Branch holati hisobotda aniq ko‘rsatilishi kerak.
+2. 2-BOSQICH — BUTUN LOYIHANI TO‘LIQ AUDIT QILISH
+Loyihani faqat asosiy app.py fayli orqali baholamang.
+Barcha muhim papka va fayllarni o‘rganing:
+src/fim_app/
+src/fim_app/ui/
+src/fim_app/core/
+src/fim_app/storage/
+src/fim_app/security/
+tests/
+docs/
+assets/
+konfiguratsiya fayllari
+packaging va build skriptlari
+GitHub Actions workflow fayllari
+dastur ishga tushirish fayllari
+Repositorydagi haqiqiy papka tuzilmasiga mos ravishda tekshiring. Yuqoridagi papkalardan biri mavjud bo‘lmasa, uni o‘zboshimchalik bilan yaratmang.
+2.1. UI audit
+Barcha 9 ta ekran mavjudligini aniqlang.
+Har bir ekran uchun:
+Ekran nomi.
+Uni ochadigan menyu yoki tugma.
+Tegishli Python klassi yoki metodi.
+Callbacklar.
+Ma’lumot manbasi.
+Database bilan bog‘lanishi.
+Boshqa ekranlarga ta’siri.
+Mavjud testlari.
+Aniqlangan xatolari.
+Tekshiring:
+Ekran ochilmay qolishi.
+Bo‘sh yoki noto‘g‘ri ma’lumot ko‘rsatishi.
+Tugma bosilganda callback ishlamasligi.
+Dialog ochilmasligi.
+Dialog yopilgandan keyin UI muzlab qolishi.
+Ekran almashtirilganda eski ma’lumot qolib ketishi.
+Qidiruv va filtr noto‘g‘ri ishlashi.
+Jadval tanlovi yo‘qolishi.
+Scroll noto‘g‘ri ishlashi.
+Oyna o‘lchami o‘zgarganda elementlar buzilishi.
+Dastur yopilganda fon jarayonlari davom etishi.
+Mavjud 9 ta ekran soni va funksional qamrovi kamaytirilmasin.
+2.2. UI dizayn auditi
+Mavjud dizaynni saqlagan holda quyidagilarni tekshiring:
+Ranglar.
+Shriftlar.
+Sarlavhalar.
+KPI kartalar.
+Jadval ustunlari.
+Tugmalar.
+Kiritish maydonlari.
+Dialoglar.
+Bo‘sh holat ko‘rinishlari.
+Xatolik holatlari.
+Loading holatlari.
+Hover va focus holatlari.
+Oyna o‘lchami.
+Windows DPI scaling.
+Matn kesilib qolishi.
+Elementlar bir-birining ustiga chiqishi.
+Dizayn referensi mavjud bo‘lsa, uni haqiqiy dastur bilan taqqoslang.
+Dizaynni yaxshilash uchun mavjud navigatsiya tartibi, tugma nomlari, callbacklar yoki ekranlarning joylashuvini o‘zgartirmang.
+2.3. Core va xavfsizlik auditi
+Quyidagilarni tekshiring:
+Fayllarni kuzatish.
+Monitoring.
+Threat detection.
+Event logging.
+Hash/HMAC mexanizmi.
+Event chain tekshiruvi.
+SQLite operatsiyalari.
+Background workerlar.
+Scheduler.
+AlertManager.
+Konfiguratsiya va sozlamalar.
+Xatoliklarni qayta ishlash.
+Windows bilan integratsiya.
+Har bir modul uchun quyidagilarni aniqlang:
+Qanday ishlaydi?
+Qaysi moduldan chaqiriladi?
+Qaysi ma’lumotga tayanadi?
+Xatolik bo‘lsa nima sodir bo‘ladi?
+Dastur qayta ishga tushganda holati saqlanadimi?
+Bir vaqtning o‘zida ikki jarayon ishlasa nima bo‘ladi?
+SQLite lock holatida nima bo‘ladi?
+Noto‘g‘ri yoki buzilgan ma’lumot kelsa nima bo‘ladi?
+2.4. Audit natijasi
+Barcha topilmalarni ichki ro‘yxatga yozing:
+Critical — dastur ishlashi yoki ma’lumot xavfsizligiga jiddiy xavf.
+High — asosiy funksiyaning buzilishi.
+Medium — ayrim holatlarda yuzaga keladigan xato.
+Low — kichik qulaylik yoki vizual muammo.
+Har bir topilma uchun:
+Muammo.
+Sabab.
+Ta’sir qiladigan fayl.
+Ta’sir qiladigan funksiya.
+Tuzatish usuli.
+Regression xavfi.
+Tekshirish usuli.
+Auditdan keyin ishni to‘xtatmang. Aniqlangan xavfsiz va aniq tuzatishlarni shu vazifa doirasida bajaring.
+3. 3-BOSQICH — FON JARAYONIDAGI YANGI HODISALARNI AVTOMATIK ANIQLASH
+Bu muhim funksiyalardan biri.
+Maqsad: Integrex oynasi ochiq turgan paytda background worker yangi hodisani databasega yozsa, ochiq UI bu hodisani avtomatik aniqlashi, kerakli ma’lumotni xavfsiz yangilashi va zarur bo‘lsa ogohlantirish ko‘rsatishi kerak.
+3.1. Database polling
+src/fim_app/storage/database.py ichidagi mavjud arxitekturani o‘rganing.
+Talablar:
+SQLite ulanishlari xavfsiz ishlashi.
+Lock holatida dastur qulab tushmasligi.
+Polling har safar to‘liq HMAC zanjirini tekshirmasligi.
+O‘zgarmagan holatda ortiqcha database so‘rovlari qilinmasligi.
+Yangi eventlarni aniqlash uchun yengil watermark yoki event ID mexanizmidan foydalanish.
+Polling natijasi ishonchli va takrorlanmaydigan bo‘lishi.
+Xatolikda oxirgi ishonchli watermark yo‘qolmasligi.
+Event ID yoki tartib raqami noto‘g‘ri bo‘lsa, xavfsiz xatolik qaytarilishi.
+Mavjud Database.add_event() mexanizmini tekshiring.
+Yangi event yozilganda event ID yoki mos identifikator qaytarilishi kerak. Buni mavjud API bilan mos holda bajaring.
+3.2. UI monitoring
+src/fim_app/ui/app.py ichidagi Tkinter arxitekturasini saqlang.
+Talablar:
+UI ochilganda boshlang‘ich watermark aniqlansin.
+Tkinter after() yordamida polling tashkil qilinsin.
+Polling Tkinter main threadni bloklamasin.
+Worker threaddan Tkinter widgetlariga bevosita murojaat qilinmasin.
+UI faqat kerakli qismini yangilasin.
+Jadvalni har safar to‘liq qayta yaratmasin.
+Qidiruv, filtr va tanlangan qator saqlansin.
+Bir event ikki marta ko‘rsatilmasin.
+Eski tarixiy hodisalar yangi hodisa sifatida qayta ko‘rsatilmasin.
+Dastur yopilayotganda polling timer to‘xtasin.
+Yopilgan UIga callback yuborilmasin.
+3.3. Xavfsiz yangilash
+Yangi hodisa kelganda:
+Eventlar jadvali yangilansin.
+KPI ko‘rsatkichlari faqat kerakli holatda yangilansin.
+Faol qidiruv va filtr saqlansin.
+Tanlangan qator imkon qadar saqlansin.
+Scroll pozitsiyasi asossiz o‘zgarmasin.
+Takroriy eventlar chiqarib tashlansin.
+UI xatolik holatida ishlashda davom etsin.
+3.4. AlertManager
+Mavjud AlertManagerni tekshiring.
+Quyidagilar bajarilsin:
+Ogohlantirishlar foydalanuvchi sozlamalariga mos bo‘lsin.
+Severity darajasi hisobga olinsin.
+Cooldown ishlasin.
+Deduplikatsiya ishlasin.
+Bir hodisa uchun ko‘p popup chiqmasin.
+Popup faqat Tkinter main thread orqali ko‘rsatilsin.
+Dastur yopilayotganda popup ochilmasin.
+Past darajali hodisalar keraksiz popupga sabab bo‘lmasin.
+Kritik hodisalar sozlamalarga mos ravishda ko‘rsatilsin.
+Xatolik yuz bersa, AlertManager asosiy monitoringni to‘xtatmasin.
+4. 4-BOSQICH — GUI VA BACKGROUND WORKER MUAMMOLARINI TUZATISH
+Barcha background workerlar uchun quyidagilarni tekshiring:
+Worker to‘g‘ri ishga tushadimi?
+To‘g‘ri to‘xtaydimi?
+UI yopilganda worker to‘xtaydimi?
+Threadlar o‘rtasidagi ma’lumot almashinuvi xavfsizmi?
+Tkinter main thread qoidasi buzilmayaptimi?
+Exceptionlar yutilib ketmayaptimi?
+Worker qayta ishga tushganda eski holat bilan konflikt bo‘lmayaptimi?
+Bir xil worker ikki marta ishga tushib qolmayaptimi?
+Timerlar takroriy ro‘yxatdan o‘tmayaptimi?
+after() timerlar uchun:
+Timer ID saqlansin.
+Takroriy timerlar oldi olinsin.
+Eski timerlar bekor qilinsin.
+Dastur yopilganda barcha tegishli timerlar to‘xtatilsin.
+Callback ichida UI mavjudligi tekshirilsin.
+_scan_done() kabi metodlarni tekshiring.
+Agar testlarda Tkinter root to‘liq GUI bo‘lmagan obyekt bilan almashtirilsa, dialoglarni test muhitida to‘g‘ri mock qiling. Bunda production kodni test uchun buzib qo‘ymang.
+Messagebox va boshqa dialoglar testda aniq nazorat qilinsin.
+5. 5-BOSQICH — MONITORING VA FAYL KUZATISH MEXANIZMI
+src/fim_app/core/monitor.py va unga bog‘liq modullarni to‘liq tekshiring.
+Quyidagilarni sinab ko‘ring:
+Yangi fayl yaratish.
+Faylni o‘zgartirish.
+Fayl nomini o‘zgartirish.
+Faylni o‘chirish.
+Faylga ruxsat yetishmasligi.
+Fayl vaqtincha mavjud bo‘lmasligi.
+Faylga boshqa jarayon murojaat qilayotgani.
+Disk yoki katalogga vaqtincha kirish imkoni yo‘qligi.
+Juda katta fayl.
+Ko‘p fayl bir vaqtda o‘zgargan holat.
+Faylni skanerlash davomida o‘zgartirish.
+Monitoring to‘xtatilishi va qayta ishga tushirilishi.
+FileNotFoundError va boshqa OSError holatlarini bir xil deb qabul qilmang.
+Fayl haqiqatan o‘chirilgan bo‘lsa, bu holatni aniqlang. Ruxsat yo‘qligi yoki diskka vaqtincha kirish imkoni bo‘lmagan holatni noto‘g‘ri ravishda fayl o‘chirildi deb qayd qilmang.
+Monitoring xatolik yuz berganda:
+Dastur qulamasin.
+Xatolik logga yozilsin.
+Kerak bo‘lsa retry ishlasin.
+Cheksiz retry loop bo‘lmasin.
+Resurslar to‘g‘ri bo‘shatilsin.
+6. 6-BOSQICH — DATABASE VA MA’LUMOTLAR YAXLITLIGI
+Mavjud SQLite bazasi va sxemasini saqlang.
+Quyidagilarni tekshiring:
+Database connection lifecycle.
+Transactionlar.
+Commit va rollback.
+Concurrent read/write.
+SQLite timeout.
+Lock contention.
+Event ID ketma-ketligi.
+Unique constraintlar.
+Indekslar.
+Foreign keylar.
+Migration mexanizmi.
+Backup va restore.
+Database buzilishi holati.
+Noto‘g‘ri yoki yetishmayotgan ustunlar.
+Eski versiyadagi database bilan moslik.
+Hech qanday migration mavjud ma’lumotlarni yo‘qotmasligi kerak.
+Migration zarur bo‘lsa:
+Avval joriy sxemani tekshiring.
+Eski versiyalar bilan mosligini aniqlang.
+Backup strategiyasini ko‘rsating.
+Migrationni transaction ichida bajaring.
+Rollback imkoniyatini ko‘rib chiqing.
+Mavjud yozuvlarni saqlang.
+Eski database bilan test qiling.
+HMAC va event chain:
+Event yozish tartibi.
+Hash hisoblash.
+HMAC tekshiruvi.
+Buzilgan zanjirni aniqlash.
+Noto‘g‘ri kalit holati.
+Bo‘sh yoki buzilgan event.
+Takrorlangan event.
+Polling bilan integrity verification o‘rtasidagi farq.
+Polling yengil bo‘lishi mumkin, lekin xavfsizlik tekshiruvlarini chetlab o‘tmasligi kerak.
+7. 7-BOSQICH — XAVFSIZLIK VA XATOLARNI QAYTA ISHLASH
+Quyidagilarni audit qiling:
+Maxfiy ma’lumotlar logga chiqib ketmasligi.
+Kalitlar kod ichiga qattiq yozilmagan bo‘lishi.
+Konfiguratsiya xavfsiz saqlanishi.
+Fayl yo‘llari noto‘g‘ri kiritilganda path traversal oldi olinishi.
+Fayl ruxsatlari to‘g‘ri tekshirilishi.
+Kutilmagan exceptionlar to‘g‘ri qayta ishlanishi.
+Foydalanuvchiga tushunarli xabar ko‘rsatilishi.
+Texnik tafsilotlar logda saqlanishi.
+Log fayllari cheksiz kattalashmasligi.
+Xavfsizlikka oid xatoliklar yashirilmasligi.
+Exceptionni shunchaki pass bilan yutmang.
+Agar xatoni qayta ishlash zarur bo‘lsa:
+Xatolik turi aniqlansin.
+Tegishli log yozilsin.
+UI uchun xavfsiz xabar berilsin.
+Dastur imkon qadar ishlashda davom etsin.
+Xavfsizlik buzilishi bo‘lsa, bu alohida qayd etilsin.
+8. 8-BOSQICH — 9 TA EKRAN VA BARCHA FUNKSIYALARNI REGRESSION TEKSHIRISH
+Har bir ekran uchun mavjud funksiyalarni inventarizatsiya qiling.
+Har bir tugma va menyu bandi uchun:
+Bosilganda qaysi metod chaqiriladi?
+Metod mavjudmi?
+Callback to‘g‘ri ulanganmi?
+Natija UIga chiqadimi?
+Databasega to‘g‘ri yoziladimi?
+Xatolik holati qayta ishlanadimi?
+Quyidagilarni alohida tekshiring:
+Ekranlararo navigatsiya.
+Qidiruv.
+Filtr.
+Sortlash.
+Jadval yangilanishi.
+Ma’lumot qo‘shish.
+Ma’lumot tahrirlash.
+Ma’lumot o‘chirish.
+Tasdiqlash dialoglari.
+Bekor qilish.
+Sozlamalarni saqlash.
+Dastur qayta ochilganda sozlamalarni tiklash.
+Klaviatura kombinatsiyalari.
+Context menu.
+Xabar va ogohlantirishlar.
+Mavjud funksiya yo‘qolgan bo‘lsa, uni tiklang.
+Lekin eski funksiyaning asl ishlash mantiqini bilmasdan yangi mantiq bilan almashtirmang. Avval Git tarixini, testlarni va bog‘liq kodni o‘rganing.
+9. 9-BOSQICH — ASL 3D ORBITAL LOGOTIP INTEGRATSIYASI
+Repositorydagi mavjud asl logotip fayllarini tekshiring.
+Talablar:
+Asl logotipdan foydalaning.
+O‘zingizdan boshqa logotip yaratib almashtirmang.
+Logotipni dastur oynasida to‘g‘ri ko‘rsating.
+Windows taskbar va title bar ikonkasini tekshiring.
+Build qilingan EXE ichida asset mavjudligini tekshiring.
+Relative path va PyInstaller asset path muammolarini tekshiring.
+Logotip topilmasa, dastur qulamasin.
+Boshqa assetlar va dizayn buzilmasin.
+Agar bu vazifa allaqachon bajarilgan bo‘lsa, qayta ishlamang. Faqat natijasini tekshiring.
+10. 10-BOSQICH — TESTLAR VA REGRESSION SINOVLARI
+Barcha mavjud testlarni tekshiring.
+Hech bir testni sababsiz o‘chirmang yoki skip qilmang.
+Quyidagi holatlar uchun testlar bo‘lishi kerak:
+Database testlari
+Event yozish.
+Event ID qaytarish.
+Yangi eventlarni aniqlash.
+O‘zgarmagan polling.
+SQLite lock.
+Timeout.
+Rollback.
+HMAC tekshiruvi.
+Buzilgan event chain.
+Eski database bilan moslik.
+Monitoring testlari
+Fayl yaratish.
+Fayl o‘zgartirish.
+Fayl o‘chirish.
+Permission denied.
+Temporary OSError.
+Fayl mavjud emasligi.
+Katta fayl.
+Worker to‘xtashi.
+Worker qayta ishga tushishi.
+UI testlari
+Startup watermark.
+Polling timer.
+Yangi eventni ko‘rsatish.
+Takroriy eventni ko‘rsatmaslik.
+Qidiruvni saqlash.
+Filtrni saqlash.
+Tanlangan qatorni saqlash.
+Popup ko‘rsatish.
+Popup deduplikatsiyasi.
+Popup cooldown.
+Main thread orqali UI yangilash.
+Dastur yopilganda timerlarni to‘xtatish.
+Yopilgan UIga callback yubormaslik.
+Background worker testlari
+Thread dispatch.
+after() callback.
+Scan completion.
+Dialoglar.
+Worker exception.
+Worker shutdown.
+Takroriy worker.
+Timer deduplikatsiyasi.
+GUI testlari
+9 ta ekran ochilishi.
+Menyular.
+Tugmalar.
+Callbacklar.
+Dialoglar.
+Qidiruv va filtr.
+UI yopilishi.
+UI qayta ochilishi.
+Test muhitida Tkinter dialoglari mock qilinsin. Masalan, messagebox.showinfo, showwarning, showerror va askyesno chaqiruvlarini nazorat qilish mumkin. Ammo production kodni testga moslashtirish uchun keraksiz o‘zgartirmang.
+Oldingi CI tekshiruvida quyidagi xato kuzatilgan:
+tests/test_background.py::test_worker_thread_monitor_dispatches_through_safe_after_and_scan_done_dedup
+_scan_done() ichidagi messagebox.showinfo() test root obyektida .tk.call bo‘lmagani sababli AttributeError bergan.
+Bu muammoni test harnessda to‘g‘ri mock qilish orqali hal qiling. Testni o‘chirib qo‘ymang, skip qilmang va production dialog mantiqini buzib qo‘ymang.
+Talab: to‘liq test suite bajarilsin va natija aniq qayd etilsin.
+11. 11-BOSQICH — WINDOWS DESKTOP VA PACKAGING
+Dastur Windows 10/11 muhitida ishlashini tekshiring.
+Quyidagilarni tekshiring:
+Python versiyasi bilan moslik.
+Tkinter mavjudligi.
+Windows pathlar.
+Fayl ruxsatlari.
+AppData yoki foydalanuvchi kataloglari.
+SQLite joylashuvi.
+Asset pathlar.
+Log pathlar.
+PyInstaller sozlamalari.
+EXE ishga tushishi.
+Birinchi ishga tushish.
+Qayta ishga tushish.
+Dastur yopilishi.
+Antivirus bilan konflikt ehtimoli.
+DPI scaling.
+Taskbar ikonka.
+Windows shortcut.
+Build jarayonida:
+Kerakli assetlar kiritilsin.
+Kerakli modullar yashirin import sababli tushib qolmasin.
+Database noto‘g‘ri joyga yaratilmasin.
+Foydalanuvchi ma’lumotlari build papkasiga bog‘lanib qolmasin.
+Dastur birinchi marta ishga tushganda xavfsiz kataloglar yaratsin.
+Eski ma’lumotlar ustiga yozilmasin.
+Build natijasi haqiqatan ishga tushirilgan bo‘lsin. Faqat PyInstaller muvaffaqiyatli tugagani bilan release tayyor deb hisoblamang.
+Agar GitHub runner Linux bo‘lsa, Windows GUI va EXE ishlashini to‘liq tasdiqlangan deb yozmang. CI va haqiqiy Windows tekshiruvini alohida ko‘rsating.
+12. 12-BOSQICH — PERFORMANCE VA RESURSLAR
+Quyidagilarni tekshiring:
+UI muzlab qolishi.
+Sekin database querylar.
+Takroriy polling.
+Keraksiz to‘liq jadval yangilanishi.
+Ko‘p thread ochilishi.
+Thread leak.
+Timer leak.
+Memory leak.
+Juda katta loglar.
+Katta fayllarni skanerlash.
+Ko‘p event kelganda UI ishlashi.
+Uzoq ishlaganda barqarorlik.
+Polling intervalini o‘zboshimchalik bilan juda qisqa qilmang.
+Kerakli intervalni mavjud arxitektura va resurs sarfiga qarab tanlang.
+Yangi optimizatsiya mavjud xavfsizlik tekshiruvlarini chetlab o‘tmasin.
+13. 13-BOSQICH — XATOLIKLARNI FOYDALANUVCHIGA TO‘G‘RI KO‘RSATISH
+Barcha muhim xatolik holatlarini tekshiring.
+Foydalanuvchiga:
+Tushunarli.
+Qisqa.
+Aniq.
+Keraksiz texnik tafsilotlarsiz.
+xabar ko‘rsatilishi kerak.
+Texnik ma’lumotlar logda saqlansin.
+Quyidagilarni tekshiring:
+Database xatosi.
+Monitoring xatosi.
+Faylga kirish xatosi.
+HMAC xatosi.
+Worker xatosi.
+Konfiguratsiya xatosi.
+Asset topilmasligi.
+Dastur yopilishidagi xato.
+Bir xatolik uchun bir necha marta popup chiqmasin.
+14. 14-BOSQICH — HUJJATLAR VA LOYIHA TARTIBI
+Mavjud hujjatlarni tekshiring.
+Kerak bo‘lsa quyidagilarni yangilang:
+O‘rnatish yo‘riqnomasi.
+Ishga tushirish yo‘riqnomasi.
+Build yo‘riqnomasi.
+Testlarni ishga tushirish.
+Konfiguratsiya.
+Database joylashuvi.
+Log joylashuvi.
+Xatoliklarni aniqlash.
+Monitoring ishlash tartibi.
+Hujjatlarda amalda mavjud bo‘lmagan funksiyani bor deb yozmang.
+Kod bilan hujjat bir-biriga mos bo‘lsin.
+15. 15-BOSQICH — YAKUNIY TEST VA RELEASE QABULI
+Quyidagi tartibda tekshiring:
+Syntax va import tekshiruvi.
+Unit testlar.
+Integration testlar.
+Background worker testlari.
+Database testlari.
+GUI smoke testlari.
+Barcha test suite.
+GitHub Actions.
+Windows build.
+EXE ishga tushishi.
+Dastur yopilishi.
+Qayta ishga tushishi.
+Ma’lumotlar saqlanishi.
+9 ta ekran mavjudligi.
+Asosiy funksiyalar ishlashi.
+Agar biror test ishlamasa:
+Xatolikni aniqlang.
+Sababini toping.
+Tuzating.
+Qayta test qiling.
+Test natijalarini yashirmang.
+Qabul qilish mezonlari:
+Mavjud 9 ta ekran saqlangan.
+Mavjud funksiyalar yo‘qolmagan.
+Yangi eventlarni avtomatik aniqlash ishlaydi.
+UI xavfsiz yangilanadi.
+Popup deduplikatsiyasi ishlaydi.
+Background workerlar to‘g‘ri to‘xtaydi.
+Database ma’lumotlari saqlanadi.
+HMAC tekshiruvlari saqlangan.
+Regression testlar muvaffaqiyatli.
+CI natijasi muvaffaqiyatli yoki aniqlangan muammolar ochiq ko‘rsatilgan.
+Windows build tekshirilgan.
+EXE ishga tushishi amalda tekshirilgan.
+main branchga yozilmagan.
+16. 16-BOSQICH — ISHNI BAJARISH TARTIBI
+Bu vazifani quyidagi ketma-ketlikda bajaring:
+A. Repository va branchni tekshirish.
+B. Commitlar va workflowlarni tekshirish.
+C. Butun loyiha auditi.
+D. Critical va High muammolarni tuzatish.
+E. Database va monitoringni barqarorlashtirish.
+F. Background worker va UI pollingni yakunlash.
+G. AlertManager va popup muammolarini tuzatish.
+H. 9 ta ekran va barcha funksiyalarni regression tekshirish.
+I. Logotip va assetlarni tekshirish.
+J. Windows packaging va ishga tushishni tekshirish.
+K. Barcha testlarni bajarish.
+L. GitHub Actions natijasini tekshirish.
+M. Yakuniy diff va branch holatini tekshirish.
+Har bir bosqichdan keyin kichik, aniq o‘zgarishlar kiriting. Katta, nazoratsiz bitta commitga hamma narsani yig‘mang.
+Agar biror vazifa mavjud kodga qarab allaqachon bajarilgan bo‘lsa, uni qayta yozmang. Avval tekshiring, test qiling va hisobotda tasdiqlang.
+Agar muammo aniqlansa, faqat shu muammoni hal qilish uchun zarur bo‘lgan fayllarni o‘zgartiring.
+Agar boshqa modulga ta’sir qilish xavfi bo‘lsa, o‘zgartirishdan oldin bog‘liqliklarni aniqlang.
+17. GIT VA COMMIT QOIDALARI
+Barcha o‘zgarishlar faqat:
+fix/final-stabilization
+branchiga tushishi kerak.
+Har bir mantiqiy bosqich alohida commit bo‘lsin.
+Commit nomlari aniq bo‘lsin. Masalan:
+fix(database): stabilize event polling
+fix(ui): safely refresh new background events
+fix(alerts): prevent duplicate notifications
+fix(monitor): handle filesystem errors safely
+test: strengthen background worker regression coverage
+fix(packaging): verify Windows desktop assets
+Commitdan oldin:
+git status
+git diff
+git diff --check
+o‘zgargan fayllar ro‘yxati
+tekshirilsin.
+Commitdan keyin:
+Commit SHA.
+Branch nomi.
+O‘zgargan fayllar.
+Test natijalari.
+tekshirilsin.
+main branchga push qilmang.
+18. YAKUNIY HISOBOT — MAJBURIY FORMAT
+Ish tugagach, quyidagi formatda batafsil hisobot bering:
+1. Branch holati
+Ishlangan branch:
+Boshlang‘ich commit:
+Yakuniy commit:
+main branch holati:
+Push qilinganmi:
+2. Audit natijalari
+Tekshirilgan papkalar:
+Tekshirilgan ekranlar:
+Topilgan Critical muammolar:
+Topilgan High muammolar:
+Topilgan Medium muammolar:
+Topilgan Low muammolar:
+3. Tuzatilgan muammolar
+Har bir muammo uchun:
+Muammo:
+Sabab:
+Yechim:
+O‘zgartirilgan fayl:
+Test:
+4. Yangi yoki yakunlangan funksiyalar
+Avtomatik event aniqlash:
+UI yangilanishi:
+AlertManager:
+Background worker:
+Database:
+Monitoring:
+Boshqa:
+5. Regression tekshiruv
+9 ta ekran:
+Menyular:
+Tugmalar:
+Callbacklar:
+Dialoglar:
+Qidiruv:
+Filtr:
+Ma’lumotlar saqlanishi:
+6. Test natijalari
+Unit test:
+Integration test:
+GUI test:
+Background test:
+To‘liq pytest:
+O‘tgan:
+Yiqilgan:
+Skip:
+CI:
+7. Windows build
+Build bajarildimi:
+EXE yaratildimi:
+EXE ishga tushirildimi:
+Assetlar mavjudmi:
+Logotip ko‘rindimi:
+Ma’lumotlar saqlandimi:
+8. Qolgan muammolar
+Har birini:
+Muammo:
+Sabab:
+Nima uchun hozir tuzatilmadi:
+Keyingi yechim:
+ko‘rinishida yozing.
+9. O‘zgartirilgan fayllar
+Har bir fayl va undagi o‘zgarishni sanab chiqing.
+10. Yakuniy xulosa
+Loyiha qaysi darajada tayyorligini aniq yozing:
+Audit tugaganmi?
+Critical muammolar qolganmi?
+High muammolar qolganmi?
+Testlar to‘liq o‘tganmi?
+CI muvaffaqiyatlimi?
+Windows EXE amalda tekshirilganmi?
+Releasega tayyormi?
+Hech qachon tekshirilmagan narsani bajarildi deb yozmang.
+19. ENG SO‘NGGI TALAB
+Sizdan faqat tavsiya yoki muammolar ro‘yxati kutilmaydi.
+Siz:
+Repositoryni o‘zingiz tekshirasiz.
+Kodni o‘zingiz o‘qiysiz.
+Muammoning asl sababini aniqlaysiz.
+Xavfsiz tuzatasiz.
+Test yozasiz yoki mavjud testni to‘g‘ri to‘ldirasiz.
+Testni amalda bajarasiz.
+GitHub Actions natijasini tekshirasiz.
+Faqat ishchi branchga commit va push qilasiz.
+Yakuniy diffni tekshirasiz.
+To‘liq hisobot berasiz.
+Agar biror ishni bajarish uchun zarur vosita yoki muhit bo‘lmasa, buni yashirmang. Nima tekshirilgani, nima tekshirilmagani va buning aniq sababi yozilsin.
+Asosiy maqsad — Integrex'ni shunchaki xatosiz ko‘rinadigan emas, balki real Windows kompyuterida uzoq vaqt ishlaydigan, ma’lumotlarini yo‘qotmaydigan, xavfsiz, barqaror va barcha mavjud funksiyalari saqlangan desktop dasturga aylantirish.
+Ishni hozir boshlang. Faqat fix/final-stabilization branchida ishlang. mainga tegmang.
