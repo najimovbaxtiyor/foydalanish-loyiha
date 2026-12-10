@@ -49,9 +49,9 @@ jobs:
           $portable = Resolve-Path "dist/INTEGRIX-Portable.exe"
           Write-Host "Windows build outputs:"
           Get-Item $exe, $portable | Select-Object Name, Length
-          # The argparse --help path must exit without entering the GUI.
+          # A safe import-only mode must exit without entering the GUI.
           foreach ($path in @($exe.Path, $portable.Path)) {
-            $proc = Start-Process -FilePath $path -ArgumentList "--help" -Wait -PassThru
+            $proc = Start-Process -FilePath $path -ArgumentList "--build-smoke-test" -Wait -PassThru
             if ($proc.ExitCode -ne 0) { throw "Smoke test failed: $path returned $($proc.ExitCode)" }
           }
 
