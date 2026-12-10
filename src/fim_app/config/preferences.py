@@ -65,7 +65,7 @@ def load_preferences(path: str | Path | None = None) -> AppPreferences:
             scan_chunk_size_kb=int(raw.get("scan_chunk_size_kb", 1024)),
             popup_alerts_enabled=bool(raw.get("popup_alerts_enabled", True)),
         ).normalized()
-    except (OSError, ValueError, TypeError):
+    except (OSError, ValueError, TypeError, OverflowError):
         return AppPreferences()
 
 
