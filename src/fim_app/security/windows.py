@@ -80,7 +80,7 @@ def check_directory_access(directory: str | Path) -> tuple[bool, str | None]:
     return True, None
 
 
-def check_targets_access(targets) -> tuple[bool, str | None]:
+def check_targets_access(targets, *, allow_missing: bool = False) -> tuple[bool, str | None]:
     items = list(targets)
     if not items:
         return False, "Birorta ham fayl tanlanmagan."
@@ -91,6 +91,8 @@ def check_targets_access(targets) -> tuple[bool, str | None]:
                 f"Tanlangan fayl yoki uning ota jildida ramziy havola yoki maxsus yönaltiriş mavjud: {path}"
             )
         if not path.exists():
+            if allow_missing:
+                continue  # Monitoring must still report deletion of a trusted file.
             return False, f"Fayl topilmadi: {path}"
         if not path.is_file():
             return False, f"Körsatilgan manzil oddiy fayl emas: {path}"
