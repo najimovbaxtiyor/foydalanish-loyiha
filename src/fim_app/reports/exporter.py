@@ -35,6 +35,7 @@ class ReportExporter:
             db_path.with_name(db_path.name + "-shm"),
             db_path.with_name(db_path.name + "-journal"),
             self.database.signature_path,
+            self.database._event_guard_path,
             Path(self.database.integrity.key_path),
         )
         target_key = os.path.normcase(str(target))
